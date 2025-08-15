@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vous réveillerez-vous demain ?</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Creepster&family=Playfair+Display:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: radial-gradient(ellipse at center, #1a1a2e 0%, #16213e 50%, #0a0a0a 100%);
+            color: #e0e0e0;
+            font-family: 'Playfair Display', serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(78, 205, 196, 0.05) 0%, transparent 30%),
+                radial-gradient(circle at 80% 20%, rgba(255, 107, 107, 0.05) 0%, transparent 30%);
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .glitch {
+            position: relative;
+            font-family: 'Creepster', cursive;
+            font-size: 3rem;
+            color: #ff6b6b;
+            text-align: center;
+            margin: 2rem 0;
+            animation: glitch 2s infinite;
+        }
+        
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glitch::before {
+            animation: glitch-1 0.5s infinite;
+            color: #ff0000;
+            z-index: -1;
+        }
+        
+        .glitch::after {
+            animation: glitch-2 0.5s infinite;
+            color: #00ff00;
+            z-index: -2;
+        }
+        
+        @keyframes glitch {
+            0%, 100% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+        }
+        
+        @keyframes glitch-1 {
+            0%, 100% { transform: translate(0); }
+            10% { transform: translate(-2px, -2px); }
+            20% { transform: translate(2px, 2px); }
+        }
+        
+        @keyframes glitch-2 {
+            0%, 100% { transform: translate(0); }
+            30% { transform: translate(3px, -3px); }
+            70% { transform: translate(-3px, 3px); }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .main-header {
+            text-align: center;
+            margin: 3rem 0;
+            position: relative;
+        }
+        
+        .main-header::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255, 107, 107, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 4s infinite;
+        }
+        
+        .warning-box {
+            background: linear-gradient(135deg, rgba(255, 0, 0, 0.1), rgba(255, 107, 107, 0.05));
+            border: 2px solid #ff4444;
+            padding: 2rem;
+            margin: 3rem 0;
+            text-align: center;
+            animation: pulse-red 3s infinite;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .warning-box::before {
+            content: '⚠️';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            font-size: 3rem;
+            opacity: 0.1;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .warning-box::after {
+            content: '⚠️';
+            position: absolute;
+            bottom: -10px;
+            right: -10px;
+            font-size: 3rem;
+            opacity: 0.1;
+            animation: float 3s ease-in-out infinite reverse;
+        }
+        
+        @keyframes pulse-red {
+            0%, 100% { box-shadow: 0 0 5px rgba(255, 68, 68, 0.5); }
+            50% { box-shadow: 0 0 20px rgba(255, 68, 68, 0.8); }
+        }
+        
+        .dream-entry {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(78, 205, 196, 0.02));
+            margin: 2rem 0;
+            padding: 2rem;
+            border-left: 4px solid #4ecdc4;
+            border-radius: 15px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(78, 205, 196, 0.1);
+        }
+        
+        .dream-entry::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent, rgba(78, 205, 196, 0.05), transparent);
+            border-radius: 15px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        .dream-entry:hover::before {
+            opacity: 1;
+        }
+        
+        .dream-entry:hover {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(78, 205, 196, 0.05));
+            transform: translateX(15px) translateY(-5px);
+            box-shadow: -5px 10px 30px rgba(0, 0, 0, 0.3), 0 0 20px rgba(78, 205, 196, 0.2);
+            border-left-color: #ff6b6b;
+        }
+        
+        .dream-date {
+            color: #ff6b6b;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .dream-content {
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        .dreamer-name {
+            color: #4ecdc4;
+            font-style: italic;
+            text-align: right;
+        }
+        
+        .countdown {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 1rem;
+            border-radius: 10px;
+            font-family: 'Creepster', cursive;
+            color: #ff6b6b;
+            font-size: 1.2rem;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+        
+        .floating-eyes {
+            position: fixed;
+            width: 30px;
+            height: 30px;
+            background: radial-gradient(circle, #ff0000 30%, #000 70%);
+            border-radius: 50%;
+            animation: float 4s ease-in-out infinite;
+            opacity: 0.3;
+        }
+        
+        .eye-1 { top: 10%; left: 5%; animation-delay: 0s; }
+        .eye-2 { top: 80%; right: 10%; animation-delay: 1s; }
+        .eye-3 { top: 50%; left: 2%; animation-delay: 2s; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .hidden-message {
+            position: absolute;
+            left: -9999px;
+            font-size: 0.1px;
+            color: transparent;
+        }
+        
+        .distorted-text {
+            font-family: monospace;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(255, 107, 107, 0.5);
+        }
+        
+        .navigation {
+            text-align: center;
+            margin: 3rem 0;
+        }
+        
+        .nav-link {
+            display: inline-block;
+            margin: 0.5rem;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, rgba(78, 205, 196, 0.1), rgba(255, 107, 107, 0.1));
+            color: #4ecdc4;
+            text-decoration: none;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: all 0.6s;
+        }
+        
+        .nav-link:hover::before {
+            left: 100%;
+        }
+        
+        .nav-link:hover {
+            background: linear-gradient(135deg, rgba(78, 205, 196, 0.3), rgba(255, 107, 107, 0.3));
+            border-color: #4ecdc4;
+            box-shadow: 0 0 25px rgba(78, 205, 196, 0.8), inset 0 0 25px rgba(78, 205, 196, 0.1);
+            transform: translateY(-2px);
+            color: #fff;
+        }
+        
+        .nav-link.contact-special {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.2), rgba(255, 0, 0, 0.1));
+            border-color: #ff6b6b;
+            animation: pulse-contact 3s infinite;
+        }
+        
+        .nav-link.contact-special:hover {
+            background: linear-gradient(135deg, rgba(255, 107, 107, 0.4), rgba(255, 0, 0, 0.3));
+            box-shadow: 0 0 30px rgba(255, 107, 107, 0.9), inset 0 0 30px rgba(255, 107, 107, 0.2);
+            color: #fff;
+        }
+        
+        @keyframes pulse-contact {
+            0%, 100% { box-shadow: 0 0 10px rgba(255, 107, 107, 0.3); }
+            50% { box-shadow: 0 0 20px rgba(255, 107, 107, 0.6), 0 0 30px rgba(255, 107, 107, 0.4); }
+        }
+        
+        .static-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><defs><filter id="noise"><feTurbulence baseFrequency="0.9"/></filter></defs><rect width="100%" height="100%" filter="url(%23noise)" opacity="0.1"/></svg>');
+            pointer-events: none;
+            animation: static 0.1s infinite;
+        }
+        
+        @keyframes static {
+            0% { opacity: 0.05; }
+            50% { opacity: 0.1; }
+            100% { opacity: 0.05; }
+        }
+    </style>
+</head>
+<body>
+    <div class="static-overlay"></div>
+    
+    <div class="floating-eyes eye-1"></div>
+    <div class="floating-eyes eye-2"></div>
+    <div class="floating-eyes eye-3"></div>
+    
+    <div class="countdown" id="countdown">
+        Temps restant: <span id="timer">???</span>
+    </div>
+    
+    <div class="container">
+        <div class="main-header">
+            <h1 class="glitch" data-text="Vous réveillerez-vous demain ?">
+                Vous réveillerez-vous demain ?
+            </h1>
+        </div>
+        
+        <div class="warning-box">
+            <strong>ATTENTION:</strong> Ce site contient des témoignages de rêves collectés depuis 2019. 
+            Certains visiteurs rapportent des effets secondaires après la lecture.
+        </div>
+        
+        <div class="hidden-message">
+            ILS NOUS REGARDENT PENDANT QUE NOUS DORMONS ILS NOUS REGARDENT PENDANT QUE NOUS DORMONS
+        </div>
+        
+        <div class="navigation">
+            <a href="#" class="nav-link" onclick="showSection('dreams')">📖 Témoignages</a>
+            <a href="#" class="nav-link" onclick="showSection('analysis')">🔬 Analyses</a>
+            <a href="#" class="nav-link contact-special" onclick="showSection('contact')">📞 Nous Contacter</a>
+            <a href="#" class="nav-link" onclick="showSection('truth')">🔮 La Vérité</a>
+        </div>
+        
+        <div id="dreams" class="section">
+            <div class="dream-entry" onclick="revealHidden(this)">
+                <div class="dream-date">15 Mars 2024 - 03:33</div>
+                <div class="dream-content">
+                    Je me réveille chaque nuit à la même heure. 3h33 exactement. Dans mon rêve, 
+                    je suis dans ma chambre, mais elle n'est pas comme d'habitude. Les murs respirent. 
+                    Il y a quelqu'un debout dans le coin, mais quand je regarde directement, il n'y a rien.
+                    <span class="hidden-text" style="display:none; color:#ff0000;">
+                        MAIS IL EST TOUJOURS LÀ QUAND JE NE REGARDE PAS
+                    </span>
+                </div>
+                <div class="dreamer-name">- Sarah M.</div>
+            </div>
+            
+            <div class="dream-entry" onclick="revealHidden(this)">
+                <div class="dream-date">8 Janvier 2024 - 04:17</div>
+                <div class="dream-content">
+                    Les escaliers n'en finissent jamais. Je monte, je monte, mais j'arrive toujours 
+                    au même palier. Il y a des portes, mais elles mènent toutes au même endroit : 
+                    le début des escaliers. 
+                    <span class="hidden-text" style="display:none; color:#ff0000;">
+                        ET CHAQUE FOIS QUE JE REDESCENDS, IL Y A UNE PORTE EN PLUS
+                    </span>
+                </div>
+                <div class="dreamer-name">- Marc L.</div>
+            </div>
+            
+            <div class="dream-entry" onclick="revealHidden(this)">
+                <div class="dream-date">22 Novembre 2024 - 02:15</div>
+                <div class="dream-content">
+                    Je travaille de nuit dans un hôpital. Hier, j'ai vu une patiente dans le couloir 
+                    du 3ème étage. Elle portait une robe blanche et regardait par la fenêtre. 
+                    Quand j'ai vérifié, il n'y avait personne. Mais ses empreintes de pas étaient là, 
+                    humides, comme si elle venait de sortir de l'eau.
+                    <span class="hidden-text" style="display:none; color:#ff0000;">
+                        ELLE M'A SOURI QUAND J'AI REGARDÉ PAR LA FENÊTRE
+                    </span>
+                </div>
+                <div class="dreamer-name">- Infirmière K.</div>
+            </div>
+            
+            <div class="dream-entry" onclick="revealHidden(this)">
+                <div class="dream-date">7 Octobre 2024 - 03:33</div>
+                <div class="dream-content">
+                    Mon fils de 6 ans dessine le même bonhomme depuis 3 semaines. Un homme grand, 
+                    sans visage, avec de longs bras. Il dit que "l'homme des rêves" lui demande 
+                    de le dessiner. Quand je lui demande où il l'a vu, il pointe vers sa fenêtre 
+                    et dit "il vient la nuit". <span style="color:#4ecdc4;">vl yrxv olvhu</span>
+                    <span class="hidden-text" style="display:none; color:#ff0000;">
+                        MON FILS N'A JAMAIS SU DESSINER AUSSI BIEN AVANT
+                    </span>
+                </div>
+                <div class="dreamer-name">- Maman inquiète</div>
+            </div>
+            
+            <div class="dream-entry" onclick="revealHidden(this)">
+                <div class="dream-date">18 Septembre 2024 - 01:47</div>
+                <div class="dream-content">
+                    Je conduis sur l'autoroute A6 chaque nuit pour mon travail. Depuis un mois, 
+                    je vois la même femme sur le pont au km 127. Elle ne bouge jamais, elle regarde 
+                    juste les voitures passer. <span style="color:#4ecdc4;">vhfl hqyr1hu</span> J'ai appelé la police, 
+                    ils m'ont dit qu'il n'y avait personne.
+                    <span class="hidden-text" style="display:none; color:#ff0000;">
+                        MAIS ELLE EST TOUJOURS LÀ. TOUJOURS À LA MÊME PLACE.
+                    </span>
+                </div>
+                <div class="dreamer-name">- Routier anonyme</div>
+            </div>
+            
+            <div class="dream-entry" onclick="revealHidden(this)">
+                <div class="dream-date distorted-text">3̸0̷ ̶F̴é̷v̷r̷i̸e̴r̵ ̵2̴0̶2̶4̷ - ??:??</div>
+                <div class="dream-content">
+                    Ils m'ont dit que c'était juste un rêve. Mais comment expliquer que nous soyons 
+                    plusieurs à faire le MÊME rêve ? Comment expliquer que nous nous souvenions tous 
+                    du même visage, de la même voix qui répète : "Il est temps de se réveiller" ?
+                    <span class="hidden-text" style="display:none; color:#ff0000;">
+                        MAIS SE RÉVEILLER DE QUOI ? NOUS SOMMES DÉJÀ ÉVEILLÉS... N'EST-CE PAS ?
+                    </span>
+                </div>
+                <div class="dreamer-name">- [DONNÉES CORROMPUES]</div>
+            </div>
+            
+            <div class="dream-entry" onclick="revealHidden(this)">
+                <div class="dream-date">13 Août 2024 - 04:44</div>
+                <div class="dream-content">
+                    Ma télévision s'allume toute seule à 3h33 chaque nuit. Elle affiche des images 
+                    que je n'ai jamais vues : des couloirs vides, des portes qui s'ouvrent seules, 
+                    et parfois... parfois une silhouette qui marche vers l'écran. 
+                    <span style="color:#4ecdc4;">xq phvdjh</span> J'ai débranché la TV, 
+                    mais elle s'allume quand même.
+                    <span class="hidden-text" style="display:none; color:#ff0000;">
+                        LA SILHOUETTE RESSEMBLE À QUELQU'UN QUE JE CONNAIS
+                    </span>
+                </div>
+                <div class="dreamer-name">- Thomas R.</div>
+            </div>
+            
+            <div class="dream-entry" onclick="revealHidden(this)">
+                <div class="dream-date">29 Juillet 2024 - 03:33</div>
+                <div class="dream-content">
+                    Je suis photographe de paysages nocturnes. Sur mes dernières photos du lac de Savoie, 
+                    il y a toujours la même forme dans l'eau. Une forme humaine, mais trop grande, 
+                    trop longue. <span style="color:#4ecdc4;">d d2huwr</span> Elle n'était pas là 
+                    quand j'ai pris la photo. Elle n'apparaît que sur les clichés développés.
+                    <span class="hidden-text" style="display:none; color:#ff0000;">
+                        ET ELLE SE RAPPROCHE UN PEU PLUS À CHAQUE PHOTO
+                    </span>
+                </div>
+                <div class="dreamer-name">- Alex Photographer</div>
+            </div>
+        </div>
+        
+        <div id="analysis" class="section" style="display:none;">
+            <h2 style="color: #ff6b6b; margin: 2rem 0;">Analyses des Phénomènes</h2>
+            
+            <div class="dream-entry">
+                <h3 style="color: #4ecdc4;">Synchronicité Onirique</h3>
+                <p>Depuis 2019, nous avons documenté plus de 2,847 cas de rêves partagés. 
+                Les témoins rapportent des expériences identiques malgré l'absence de contact 
+                préalable entre eux.</p>
+                
+                <p style="margin-top: 1rem; font-style: italic;">
+                "La probabilité statistique que ces rêves soient des coïncidences est de 
+                1 sur 847 millions." - Dr. ████████
+                </p>
+            </div>
+            
+            <div class="dream-entry">
+                <h3 style="color: #4ecdc4;">Les Réveils à 3h33</h3>
+                <p>67% des témoins rapportent se réveiller à 3h33 précisément. Cette heure 
+                semble avoir une signification particulière dans le phénomène observé.</p>
+                
+                <div style="color: #ff6b6b; margin-top: 1rem;">
+                    [SECTION CENSURÉE PAR ORDRE DE ████████]
+                </div>
+            </div>
+        </div>
+        
+        <div id="contact" class="section" style="display:none;">
+            <h2 style="color: #ff6b6b; margin: 2rem 0;">Nous Contacter</h2>
+            
+            <div class="dream-entry">
+                <h3 style="color: #4ecdc4; margin-bottom: 1rem;">Protocole de Contact Sécurisé</h3>
+                <p>Si vous avez vécu des expériences similaires, nous devons vous entendre. 
+                Mais soyez prudent - ils surveillent les communications classiques.</p>
+                
+                <div style="margin: 2rem 0; padding: 1rem; background: rgba(78, 205, 196, 0.1); border: 1px solid #4ecdc4;">
+                    <h4 style="color: #4ecdc4;">Méthodes de Contact Sécurisées :</h4>
+                    
+                    <p><strong>Email crypté :</strong><br>
+                    <span style="color: #4ecdc4;">revelations@[DOMAINE SUPPRIMÉ].onion</span><br>
+                    <small style="color: #ccc;">Utilisez uniquement avec Tor. Clé PGP disponible sur demande.</small></p>
+                    
+                    <p><strong>Téléphone sécurisé :</strong><br>
+                    <span class="distorted-text">0̶1̷ ̴4̸5̶ ̵6̴7̸ ̵8̴9̷ ̶0̴1̵</span><br>
+                    <small style="color: #ccc;">Appelez uniquement entre 3h30 et 3h45. Code d'accès : "L'aube se lève"</small></p>
+                    
+                    <p><strong>Boîte postale :</strong><br>
+                    BP 333, 75003 Paris<br>
+                    <small style="color: #ccc;">Utilisez le nom "Projet Morphée" sur l'enveloppe</small></p>
+                    
+                    <p><strong>Rendez-vous physiques :</strong><br>
+                    Café de la Paix, Paris - Chaque 1er mardi du mois à 15h33<br>
+                    <small style="color: #ccc;">Portez quelque chose de rouge. Demandez "la table du rêveur"</small></p>
+                </div>
+                
+                <div style="background: rgba(255, 107, 107, 0.1); padding: 1rem; margin: 2rem 0; border: 2px solid #ff6b6b;">
+                    <h4 style="color: #ff6b6b;">⚠️ PROTOCOLES DE SÉCURITÉ OBLIGATOIRES</h4>
+                    <ul style="margin: 1rem 0; color: #ccc;">
+                        <li>Ne jamais utiliser votre vrai nom</li>
+                        <li>Ne pas mentionner ce site sur les réseaux sociaux</li>
+                        <li>Si vous êtes suivi après nous avoir contacté, ne revenez plus ici</li>
+                        <li>Détruisez cet historique de navigation après lecture</li>
+                        <li>Si vous recevez des appels de numéros inconnus, ne répondez pas</li>
+                    </ul>
+                </div>
+                
+                <div style="margin: 2rem 0;">
+                    <h4 style="color: #4ecdc4;">Que nous dire ?</h4>
+                    <p>Nous avons besoin de détails précis :</p>
+                    <ul style="color: #ccc; margin: 1rem 0;">
+                        <li>Heure exacte de vos réveils</li>
+                        <li>Description des entités rencontrées</li>
+                        <li>Lieux récurrents dans vos "rêves"</li>
+                        <li>Objets ou symboles étranges</li>
+                        <li>Changements dans votre environnement réel</li>
+                    </ul>
+                </div>
+                
+                <div style="color: #ff6b6b; font-size: 0.9rem; margin-top: 2rem; text-align: center; font-style: italic;">
+                    "Celui qui rêve seul ne fait que rêver.<br>
+                    Celui qui rêve avec d'autres crée une nouvelle réalité."
+                </div>
+                
+                <div style="background: rgba(0, 0, 0, 0.5); padding: 1rem; margin-top: 2rem; font-size: 0.8rem; color: #666;">
+                    <strong>Avertissement légal :</strong> Ce site est à des fins de recherche académique uniquement. 
+                    Nous ne sommes pas responsables des conséquences de vos actions après avoir consulté ce contenu. 
+                    Si vous ressentez des troubles du sommeil persistants, consultez un professionnel de santé.
+                    <div style="margin-top: 0.5rem; font-family: monospace; letter-spacing: 1px;">
+                        [Dernière mise à jour : 33/13/2024 - 03:33]
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="truth" class="section" style="display:none;">
+            <h2 style="color: #ff6b6b; margin: 2rem 0;">La Vérité</h2>
+            
+            <div class="dream-entry" style="background: rgba(255, 0, 0, 0.1);">
+                <p style="font-size: 1.2rem; color: #ff6b6b;">
+                    VOUS N'ÊTES PAS EN TRAIN DE RÊVER
+                </p>
+                
+                <p style="margin: 2rem 0;">
+                    Ce que vous prenez pour la réalité n'est qu'une couche de plus. 
+                    Chaque nuit, quand vous "dormez", vous vous rapprochez de la véritable réalité.
+                </p>
+                
+                <p style="margin: 2rem 0;">
+                    Ils ne veulent pas que vous vous réveilliez vraiment. 
+                    C'est pourquoi ils ont créé cette illusion de "rêves" et de "cauchemars".
+                </p>
+                
+                <div style="text-align: center; margin: 3rem 0; font-family: 'Creepster', cursive; font-size: 1.5rem; color: #ff0000;">
+                    ALORS, VOUS RÉVEILLEREZ-VOUS DEMAIN ?
+                </div>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 4rem; color: #666; font-size: 0.8rem;">
+            © 2024 - Projet ████████ - Tous droits réservés<br>
+            <span class="distorted-text">V̷o̶u̸s̷ ̵n̶e̴ ̸p̵o̴u̷v̸e̵z̶ ̷p̸a̵s̴ ̶f̵e̷r̴m̸e̷r̶ ̵c̴e̸t̵t̵e̶ ̷f̸e̵n̶ê̴t̵r̶e̷</span>
+        </div>
+    </div>
+    
+    <script>
+        // Timer mystérieux
+        function updateTimer() {
+            const now = new Date();
+            const tomorrow = new Date(now);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            tomorrow.setHours(3, 33, 0, 0);
+            
+            const diff = tomorrow - now;
+            const hours = Math.floor(diff / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('timer').textContent = 
+                `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+        
+        setInterval(updateTimer, 1000);
+        updateTimer();
+        
+        // Navigation entre sections
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.style.display = 'none';
+            });
+            document.getElementById(sectionId).style.display = 'block';
+        }
+        
+        // Révéler du texte caché
+        function revealHidden(element) {
+            const hidden = element.querySelector('.hidden-text');
+            if (hidden) {
+                hidden.style.display = 'inline';
+                element.style.background = 'rgba(255, 0, 0, 0.1)';
+                
+                // Son d'alerte (simulation)
+                if (Math.random() > 0.7) {
+                    element.style.animation = 'glitch 0.5s infinite';
+                    setTimeout(() => {
+                        element.style.animation = '';
+                    }, 2000);
+                }
+            }
+        }
+        
+        // Effets aléatoires dérangeants
+        setInterval(() => {
+            if (Math.random() > 0.95) {
+                document.body.style.filter = 'invert(1)';
+                setTimeout(() => {
+                    document.body.style.filter = '';
+                }, 100);
+            }
+        }, 3000);
+        
+        // Empêcher la fermeture de la page (pour l'effet)
+        window.addEventListener('beforeunload', function(e) {
+            e.preventDefault();
+            e.returnValue = 'Êtes-vous sûr de vouloir partir ? Vous pourriez manquer quelque chose d\'important...';
+        });
+        
+        // Messages aléatoires dans la console
+        console.log('%cILS SAVENT QUE VOUS LISEZ CECI', 'color: red; font-size: 20px;');
+        console.log('%cNe fermez pas cette page. Pas encore.', 'color: #4ecdc4; font-size: 14px;');
+    </script>
+</body>
+</html>
